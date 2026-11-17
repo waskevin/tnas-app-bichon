@@ -1,0 +1,9 @@
+services:
+  bichon:
+    image: 
+rustmailer/bichon
+:
+2.4.2
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
