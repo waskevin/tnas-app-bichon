@@ -1,6 +1,11 @@
 services:
   bichon:
-    image: rustmailer/bichon:2.4.2
+    image: rustmailer/bichon:2.4.4
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+    command: ["/opt/bichon/bichon-server", "--bichon-root-dir", "/data"]
+    volumes:
+      - ./data:/data
+    ports:
+      - "15630"

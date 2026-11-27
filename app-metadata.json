@@ -1,8 +1,8 @@
 {
   "name": "Bichon",
   "source": "https://github.com/rustmailer/bichon",
-  "docker_image": "rustmailer/bichon:2.4.2",
-  "version": "2.4.2",
+  "docker_image": "rustmailer/bichon:2.4.4",
+  "version": "2.4.4",
   "repository": "https://github.com/waskevin/tnas-app-bichon",
   "architectures": [
     "linux/amd64",
