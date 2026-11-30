@@ -45,7 +45,6 @@ docker run -d --name bichon --restart unless-stopped -e TZ=Asia/Shanghai -v ./da
 - 上游：https://github.com/rustmailer/bichon
 - 镜像：https://hub.docker.com/r/rustmailer/bichon
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
