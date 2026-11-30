@@ -1,10 +1,10 @@
 # Bichon for TerraMaster TOS
 
-Bichon  是面向 TerraMaster TOS 的应用说明与部署文档。
+Bichon 是面向 TerraMaster TOS 的自托管邮件归档 Web 应用说明。
 
 ## 应用简介
 
-Bichon 是一个可在自有 NAS 上运行的容器应用。
+Bichon 提供邮件归档、检索和 Web 管理界面，数据持久化到 NAS。
 
 - 上游项目：https://github.com/rustmailer/bichon
 - Docker 镜像：rustmailer/bichon:2.4.4
@@ -22,14 +22,15 @@ Bichon 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name bichon --restart unless-stopped -e TZ=Asia/Shanghai -v ./data:/data -p 15630:15630 rustmailer/bichon:2.4.4 /opt/bichon/bichon-server --bichon-root-dir /data
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+Web 界面映射到 NAS 宿主端口 `11015`（容器端口 `15630`）。首次启动前请在 `.env` 中设置 `BICHON_ENCRYPT_PASSWORD`，不要将其提交到仓库。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- Bichon 根目录为容器 `/data`，由 `./data` 持久化到 NAS。
+- 容器以 UID/GID `1000:1000` 运行，确保 NAS 数据目录对该用户可写。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 

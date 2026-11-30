@@ -2,9 +2,12 @@ services:
   bichon:
     image: rustmailer/bichon:2.4.4
     restart: unless-stopped
+    user: "1000:1000"
     environment:
       TZ: Asia/Shanghai
-    command: ["/opt/bichon/bichon-server", "--bichon-root-dir", "/data"]
+      BICHON_ROOT_DIR: /data
+      BICHON_ENCRYPT_PASSWORD: ${BICHON_ENCRYPT_PASSWORD:?set-a-secure-password-in-.env}
+      BICHON_LOG_LEVEL: info
     volumes:
       - ./data:/data
     ports:
